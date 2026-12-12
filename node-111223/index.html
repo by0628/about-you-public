@@ -695,7 +695,7 @@
     $('eventBanner').style.display='none';
     $('seatbeltLight').classList.add('active');
     switchScreen('fly');
-    initMap();
+    setTimeout(()=>{initMap();if(mapObj){mapObj.invalidateSize();mapObj.fitBounds([[S.dep.lat,S.dep.lng],[S.arr.lat,S.arr.lng]],{padding:[36,36]});}},420);
     tick();
     }
     
@@ -940,7 +940,7 @@
     S.model='A320';
     $('depSearch').value='北京首都 (PEK)';
     $('arrSearch').value='上海虹桥 (SHA)';
-    document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))document.querySelectorAll('.search-list').forEach(l=>l.classList.remove('show'));});
+    document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap')&&!e.target.closest('[onclick^="filterByDuration"]'))document.querySelectorAll('.search-list').forEach(l=>l.classList.remove('show'));});
     document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.search-list').forEach(l=>l.classList.remove('show'));});
     $('depSearch').addEventListener('input',()=>renderAirportList('dep'));
     $('arrSearch').addEventListener('input',()=>renderAirportList('arr'));
